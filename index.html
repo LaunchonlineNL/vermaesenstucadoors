@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vermaesen Stucadoors — Weurt & omgeving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* =============================================
+   CSS VARIABELEN
+   ============================================= */
+:root {
+  --bg:            #F5F8F5;
+  --wit:           #FFFFFF;
+  --mintgroen:     #EAF2EA;
+  --mintgroen-mid: #D0E5D0;
+  --groen-zacht:   #B5D4B5;
+  --groen-accent:  #5D8F5D;
+  --groen-donker:  #3E6B3E;
+  --tekst:         #2A3828;
+  --tekst-mid:     #587055;
+  --tekst-licht:   #8AAA87;
+  --grijs-lijn:    #DDE8DD;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'Nunito', sans-serif;
+
+  --radius-klein:  12px;
+  --radius-mid:    20px;
+  --radius-groot:  32px;
+  --radius-pill:   999px;
+
+  --schaduw: 0 4px 24px rgba(61,107,62,0.09);
+  --schaduw-hover: 0 8px 36px rgba(61,107,62,0.15);
+
+  --max: 1120px;
+  --p-sectie: 100px 24px;
+}
+
+/* =============================================
+   RESET & BASIS
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--tekst);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* =============================================
+   NAVIGATIE
+   ============================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245,248,245,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--grijs-lijn);
+}
+
+.nav__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav__logo-bolletje {
+  width: 36px;
+  height: 36px;
+  background: var(--groen-accent);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.nav__logo-tekst { display: flex; flex-direction: column; gap: 0px; }
+
+.nav__logo-naam {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tekst);
+  line-height: 1.1;
+}
+
+.nav__logo-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--tekst-licht);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav__links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tekst-mid);
+  transition: color 0.2s;
+}
+.nav__links a:hover { color: var(--groen-accent); }
+
+.nav__cta {
+  background: var(--groen-accent) !important;
+  color: var(--wit) !important;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav__cta:hover { background: var(--groen-donker) !important; }
+
+/* Hamburger */
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav__hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--tekst);
+  border-radius: 2px;
+}
+
+.nav__mobile {
+  display: none;
+  flex-direction: column;
+  background: var(--wit);
+  border-top: 1px solid var(--grijs-lijn);
+  padding: 16px 24px 24px;
+  gap: 0;
+}
+.nav__mobile.open { display: flex; }
+.nav__mobile a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tekst);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mintgroen);
+  transition: color 0.2s;
+}
+.nav__mobile a:hover { color: var(--groen-accent); }
+.nav__mobile .mob-cta {
+  margin-top: 14px;
+  background: var(--groen-accent);
+  color: var(--wit) !important;
+  text-align: center;
+  padding: 13px;
+  border-radius: var(--radius-pill);
+  border-bottom: none !important;
+  font-weight: 600;
+}
+.nav__mobile .mob-cta:hover { background: var(--groen-donker); }
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  padding: 80px 24px 72px;
+  background: var(--wit);
+  border-bottom: 1px solid var(--grijs-lijn);
+  overflow: hidden;
+}
+
+.hero__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mintgroen);
+  color: var(--groen-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 22px;
+}
+
+.hero__kop {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 54px);
+  font-weight: 600;
+  color: var(--tekst);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero__kop em {
+  font-style: italic;
+  color: var(--groen-accent);
+}
+
+.hero__subtitel {
+  font-size: 16.5px;
+  color: var(--tekst-mid);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 440px;
+}
+
+.hero__sterren {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 34px;
+  background: var(--mintgroen);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+}
+
+.ster-rij { color: #E8A245; font-size: 15px; display: flex; gap: 1px; }
+
+.hero__sterren-info {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--groen-accent);
+}
+
+.hero__acties {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn-groen {
+  background: var(--groen-accent);
+  color: var(--wit);
+}
+.btn-groen:hover { background: var(--groen-donker); box-shadow: var(--schaduw-hover); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--groen-accent);
+  border: 2px solid var(--groen-zacht);
+}
+.btn-outline:hover { border-color: var(--groen-accent); }
+
+/* Hero afbeelding */
+.hero__beeld {
+  position: relative;
+}
+
+.hero__foto {
+  background: var(--mintgroen);
+  border-radius: var(--radius-groot);
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--grijs-lijn);
+  overflow: hidden;
+}
+
+.placeholder-txt {
+  font-size: 13px;
+  color: var(--tekst-licht);
+  text-align: center;
+  padding: 20px;
+  font-weight: 500;
+}
+
+.hero__kaartje {
+  position: absolute;
+  bottom: -16px;
+  left: -16px;
+  background: var(--wit);
+  border-radius: var(--radius-mid);
+  padding: 16px 20px;
+  box-shadow: var(--schaduw);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--grijs-lijn);
+  min-width: 200px;
+}
+
+.hero__kaartje-getal {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--groen-accent);
+  line-height: 1;
+}
+
+.hero__kaartje-label {
+  font-size: 12px;
+  color: var(--tekst-mid);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hero__kaartje2 {
+  position: absolute;
+  top: 16px;
+  right: -12px;
+  background: var(--groen-accent);
+  border-radius: var(--radius-mid);
+  padding: 14px 18px;
+  box-shadow: var(--schaduw);
+  color: var(--wit);
+  text-align: center;
+}
+
+.hero__kaartje2-getal {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  display: block;
+}
+
+.hero__kaartje2-label {
+  font-size: 11px;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* =============================================
+   OVER MIJ
+   ============================================= */
+.over {
+  padding: var(--p-sectie);
+  background: var(--bg);
+}
+
+.over__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.sectie-chip {
+  display: inline-block;
+  background: var(--mintgroen);
+  color: var(--groen-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 16px;
+}
+
+.sectie-kop {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  color: var(--tekst);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.sectie-kop em { font-style: italic; color: var(--groen-accent); }
+
+.over__tekst {
+  font-size: 15.5px;
+  color: var(--tekst-mid);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.checklist {
+  list-style: none;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--tekst);
+  font-weight: 500;
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  background: var(--mintgroen);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--groen-accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+/* Foto-kolom over mij */
+.over__foto-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.over__foto {
+  background: var(--mintgroen);
+  border-radius: var(--radius-mid);
+  border: 1px solid var(--grijs-lijn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+
+.over__foto:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-groot);
+}
+
+/* =============================================
+   DIENSTEN
+   ============================================= */
+.diensten {
+  padding: var(--p-sectie);
+  background: var(--wit);
+  border-top: 1px solid var(--grijs-lijn);
+  border-bottom: 1px solid var(--grijs-lijn);
+}
+
+.diensten__header {
+  max-width: var(--max);
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.diensten__grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dienst {
+  background: var(--bg);
+  border: 1.5px solid var(--grijs-lijn);
+  border-radius: var(--radius-groot);
+  padding: 32px 28px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.dienst:hover {
+  border-color: var(--groen-zacht);
+  box-shadow: var(--schaduw);
+}
+
+.dienst__icoon {
+  width: 48px;
+  height: 48px;
+  background: var(--mintgroen);
+  border-radius: var(--radius-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.dienst__naam {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--tekst);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.dienst__info {
+  font-size: 14px;
+  color: var(--tekst-mid);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.dienst__link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--groen-accent);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* =============================================
+   AANPAK
+   ============================================= */
+.aanpak {
+  padding: var(--p-sectie);
+  background: var(--mintgroen);
+}
+
+.aanpak__header {
+  max-width: var(--max);
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.aanpak__stappen {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.stap {
+  background: var(--wit);
+  border-radius: var(--radius-groot);
+  padding: 28px 22px;
+  text-align: center;
+  border: 1px solid var(--grijs-lijn);
+}
+
+.stap__nr {
+  width: 44px;
+  height: 44px;
+  background: var(--mintgroen);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--groen-accent);
+  margin: 0 auto 14px;
+}
+
+.stap__naam {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tekst);
+  margin-bottom: 8px;
+}
+
+.stap__tekst {
+  font-size: 13.5px;
+  color: var(--tekst-mid);
+  line-height: 1.65;
+}
+
+/* =============================================
+   REVIEWS
+   ============================================= */
+.reviews {
+  padding: var(--p-sectie);
+  background: var(--wit);
+  border-top: 1px solid var(--grijs-lijn);
+}
+
+.reviews__header {
+  max-width: var(--max);
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.reviews__grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review {
+  background: var(--bg);
+  border-radius: var(--radius-groot);
+  padding: 28px;
+  border: 1.5px solid var(--grijs-lijn);
+}
+
+.review__sterren {
+  display: flex;
+  gap: 2px;
+  color: #E8A245;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.review__tekst {
+  font-size: 14.5px;
+  color: var(--tekst);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.review__auteur {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review__avatar {
+  width: 34px;
+  height: 34px;
+  background: var(--mintgroen);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--groen-accent);
+  flex-shrink: 0;
+}
+
+.review__naam {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tekst);
+}
+
+.review__locatie {
+  font-size: 12px;
+  color: var(--tekst-licht);
+}
+
+/* =============================================
+   GALERIJ
+   ============================================= */
+.galerij {
+  padding: var(--p-sectie);
+  background: var(--bg);
+}
+
+.galerij__header {
+  max-width: var(--max);
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.galerij__grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 14px;
+}
+
+.galerij__item {
+  background: var(--mintgroen);
+  border-radius: var(--radius-mid);
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--grijs-lijn);
+  overflow: hidden;
+}
+
+.galerij__item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  border-radius: var(--radius-groot);
+}
+
+.galerij__item-txt {
+  font-size: 12px;
+  color: var(--tekst-licht);
+  font-weight: 500;
+  text-align: center;
+  padding: 12px;
+}
+
+/* =============================================
+   CONTACT
+   ============================================= */
+.contact {
+  padding: var(--p-sectie);
+  background: var(--wit);
+  border-top: 1px solid var(--grijs-lijn);
+}
+
+.contact__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+}
+
+.contact__info-blok {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.contact__info-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--mintgroen);
+  border-radius: var(--radius-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.contact__info-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tekst-licht);
+  margin-bottom: 3px;
+}
+
+.contact__info-val {
+  font-size: 15px;
+  color: var(--tekst);
+  font-weight: 500;
+}
+.contact__info-val a:hover { color: var(--groen-accent); }
+
+.contact__tijden {
+  background: var(--mintgroen);
+  border-radius: var(--radius-mid);
+  padding: 20px 22px;
+  margin-top: 24px;
+}
+
+.contact__tijden-titel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--groen-accent);
+  margin-bottom: 12px;
+}
+
+.contact__tijden-rij {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--tekst);
+  font-weight: 500;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--groen-zacht);
+}
+.contact__tijden-rij:last-child { border-bottom: none; }
+
+/* Formulier */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tekst-mid);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--grijs-lijn);
+  border-radius: var(--radius-klein);
+  padding: 13px 15px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tekst);
+  outline: none;
+  transition: border-color 0.2s;
+  min-height: 48px;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  border-color: var(--groen-accent);
+}
+
+.form textarea { min-height: 110px; resize: vertical; }
+
+.form__rij {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.form__veld { display: flex; flex-direction: column; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background: var(--tekst);
+  padding: 48px 24px 32px;
+}
+
+.footer__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 44px;
+}
+
+.footer__logo-naam {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--wit);
+  margin-bottom: 6px;
+}
+
+.footer__logo-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.footer__omschrijving {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+}
+
+.footer__kop {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--groen-zacht);
+  margin-bottom: 14px;
+}
+
+.footer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.42);
+  transition: color 0.2s;
+}
+.footer__links a:hover { color: rgba(255,255,255,0.85); }
+
+.footer__bottom {
+  max-width: var(--max);
+  margin: 28px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer__cr { font-size: 12px; color: rgba(255,255,255,0.25); }
+.footer__kvk { font-size: 11px; color: rgba(255,255,255,0.18); }
+
+/* =============================================
+   RESPONSIVE — TABLET (max 900px)
+   ============================================= */
+@media (max-width: 900px) {
+  :root { --p-sectie: 72px 20px; }
+
+  .nav__links { display: none; }
+  .nav__hamburger { display: flex; }
+
+  .hero__inner { grid-template-columns: 1fr; gap: 44px; }
+  .hero__beeld { order: -1; }
+  .hero__foto { aspect-ratio: 16/9; }
+  .hero__kaartje { bottom: -10px; left: 8px; }
+  .hero__kaartje2 { top: 10px; right: 8px; }
+  .hero__subtitel { max-width: 100%; }
+
+  .over__inner { grid-template-columns: 1fr; gap: 40px; }
+  .over__foto-stack { order: -1; }
+
+  .diensten__grid { grid-template-columns: 1fr 1fr; }
+
+  .aanpak__stappen { grid-template-columns: 1fr 1fr; }
+
+  .reviews__grid { grid-template-columns: 1fr 1fr; }
+
+  .galerij__grid { grid-template-columns: repeat(3, 1fr); }
+  .galerij__item:first-child { grid-column: span 1; grid-row: span 1; aspect-ratio: 1/1; }
+
+  .contact__inner { grid-template-columns: 1fr; gap: 40px; }
+
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+  .footer__inner > :first-child { grid-column: 1 / -1; }
+}
+
+/* =============================================
+   RESPONSIVE — MOBIEL (max 480px)
+   ============================================= */
+@media (max-width: 480px) {
+  :root { --p-sectie: 56px 16px; }
+
+  .hero { padding: 48px 16px 56px; }
+
+  .diensten__grid { grid-template-columns: 1fr; }
+
+  .aanpak__stappen { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .reviews__grid { grid-template-columns: 1fr; }
+
+  .galerij__grid { grid-template-columns: 1fr 1fr; }
+  .galerij__item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+
+  .form__rij { grid-template-columns: 1fr; }
+
+  .hero__acties { flex-direction: column; }
+  .btn { justify-content: center; }
+
+  .hero__kaartje { position: static; margin-top: 14px; }
+  .hero__kaartje2 { display: none; }
+
+  .footer__inner { grid-template-columns: 1fr; }
+  .footer__inner > :first-child { grid-column: auto; }
+  .footer__bottom { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <div class="nav__logo">
+      <div class="nav__logo-bolletje">🏠</div>
+      <div class="nav__logo-tekst">
+        <span class="nav__logo-naam">Vermaesen</span>
+        <span class="nav__logo-sub">Stucadoors · Weurt</span>
+      </div>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#over">Over mij</a></li>
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#galerij">Galerij</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav__cta">Offerte aanvragen</a></li>
+    </ul>
+    <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="#over" onclick="sluit()">Over mij</a>
+    <a href="#diensten" onclick="sluit()">Diensten</a>
+    <a href="#galerij" onclick="sluit()">Galerij</a>
+    <a href="#reviews" onclick="sluit()">Reviews</a>
+    <a href="#contact" class="mob-cta" onclick="sluit()">Offerte aanvragen</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero__inner">
+    <div>
+      <span class="hero__tag">⬤ &nbsp;Stucadoor in Weurt &amp; omgeving</span>
+      <h1 class="hero__kop">Strak stucwerk<br>met een <em>persoonlijk touch</em></h1>
+      <p class="hero__subtitel">
+        Bij Vermaesen Stucadoors staat vakmanschap centraal. Richard denkt met u mee, werkt nauwkeurig en levert altijd een resultaat waar u écht blij van wordt.
+      </p>
+      <div class="hero__sterren">
+        <div class="ster-rij">★★★★★</div>
+        <span class="hero__sterren-info">8,5 gemiddeld · Trustoo beoordeeld</span>
+      </div>
+      <div class="hero__acties">
+        <a href="#contact" class="btn btn-groen">Gratis offerte aanvragen →</a>
+        <a href="#diensten" class="btn btn-outline">Onze diensten</a>
+      </div>
+    </div>
+    <div class="hero__beeld">
+      <div class="hero__foto">
+        <p class="placeholder-txt">[ Foto van Richard aan het werk ]</p>
+      </div>
+      <div class="hero__kaartje">
+        <div class="hero__kaartje-getal">5+</div>
+        <div class="hero__kaartje-label">Jaar ervaring<br>als stucadoor</div>
+      </div>
+      <div class="hero__kaartje2">
+        <span class="hero__kaartje2-getal">100%</span>
+        <span class="hero__kaartje2-label">Tevredenheid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVER MIJ -->
+<section class="over" id="over">
+  <div class="over__inner">
+    <div>
+      <span class="sectie-chip">Over mij</span>
+      <h2 class="sectie-kop">Hallo, ik ben <em>Richard</em> —<br>uw stucadoor in de regio</h2>
+      <p class="over__tekst">
+        Als stucadoor uit Weurt zet ik mij elke dag in voor een mooi eindresultaat. Ik geloof dat goed overleg de basis is voor goed werk: daarom neem ik altijd de tijd om met u mee te denken en u te adviseren.
+      </p>
+      <p class="over__tekst">
+        Of het nu gaat om een kleine reparatie of een complete nieuwbouwwoning — ik pak elke klus even serieus aan. Eerlijk, flexibel en met oog voor detail.
+      </p>
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span> Persoonlijk contact, altijd direct met Richard</li>
+        <li><span class="check-icon">✓</span> Meedenken en eerlijk adviseren</li>
+        <li><span class="check-icon">✓</span> Flexibel inplannen, ook bij lopende verbouwingen</li>
+        <li><span class="check-icon">✓</span> Actief in Weurt, Nijmegen &amp; omstreken</li>
+        <li><span class="check-icon">✓</span> KvK geregistreerd (77411439)</li>
+      </ul>
+    </div>
+    <div class="over__foto-stack">
+      <div class="over__foto">
+        <p class="placeholder-txt">[ Uitgelichte werkfoto ]</p>
+      </div>
+      <div class="over__foto">
+        <p class="placeholder-txt">[ Foto 2 ]</p>
+      </div>
+      <div class="over__foto">
+        <p class="placeholder-txt">[ Foto 3 ]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section class="diensten" id="diensten">
+  <div class="diensten__header">
+    <span class="sectie-chip">Diensten</span>
+    <h2 class="sectie-kop">Waarvoor kunt u bij mij terecht?</h2>
+    <p style="font-size:16px; color:var(--tekst-mid); max-width:520px; margin:12px auto 0; line-height:1.7;">
+      Van kleine reparaties tot complete nieuwbouwwoningen — ik sta voor u klaar.
+    </p>
+  </div>
+  <div class="diensten__grid">
+
+    <div class="dienst">
+      <div class="dienst__icoon">🏗️</div>
+      <h3 class="dienst__naam">Nieuwbouw stucwerk</h3>
+      <p class="dienst__info">Uw nieuwbouwwoning snel en vakkundig voorzien van een egale stuclaag. Ik werk met duurzame materialen voor een mooi en blijvend resultaat.</p>
+      <span class="dienst__link">Offerte aanvragen →</span>
+    </div>
+
+    <div class="dienst">
+      <div class="dienst__icoon">🔨</div>
+      <h3 class="dienst__naam">Renovatie &amp; herstel</h3>
+      <p class="dienst__info">Scheuren, beschadigingen of verouderd stucwerk? Ik herstel uw muren en plafonds zodat ze er weer als nieuw uitzien.</p>
+      <span class="dienst__link">Offerte aanvragen →</span>
+    </div>
+
+    <div class="dienst">
+      <div class="dienst__icoon">🎨</div>
+      <h3 class="dienst__naam">Sierpleister</h3>
+      <p class="dienst__info">Geef uw interieur een unieke uitstraling met sierpleister. In overleg kies ik samen met u de structuur en afwerking die past bij uw woning.</p>
+      <span class="dienst__link">Offerte aanvragen →</span>
+    </div>
+
+    <div class="dienst">
+      <div class="dienst__icoon">🖌️</div>
+      <h3 class="dienst__naam">Sausklaar stucen</h3>
+      <p class="dienst__info">Muren strak en egaal afgewerkt, klaar om direct te schilderen. Ideaal voor renovaties of als voorbereiding op een frisje schilderbeurt.</p>
+      <span class="dienst__link">Offerte aanvragen →</span>
+    </div>
+
+    <div class="dienst">
+      <div class="dienst__icoon">🧱</div>
+      <h3 class="dienst__naam">Behangklaar stucen</h3>
+      <p class="dienst__info">Muren voorbereid voor behang of een extra laag sierpleister. Ik zorg voor een vlakke ondergrond zodat het behangen vlekkeloos verloopt.</p>
+      <span class="dienst__link">Offerte aanvragen →</span>
+    </div>
+
+    <div class="dienst">
+      <div class="dienst__icoon">💨</div>
+      <h3 class="dienst__naam">Spachtelputz / Spack</h3>
+      <p class="dienst__info">Snelle en uniforme afwerking met spachtelputz of spackspuitwerk. Bijzonder geschikt voor grote oppervlakken bij nieuwbouw.</p>
+      <span class="dienst__link">Offerte aanvragen →</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- AANPAK -->
+<section class="aanpak">
+  <div class="aanpak__header">
+    <span class="sectie-chip">Werkwijze</span>
+    <h2 class="sectie-kop">Zo werkt <em>Richard</em></h2>
+  </div>
+  <div class="aanpak__stappen">
+    <div class="stap">
+      <div class="stap__nr">1</div>
+      <div class="stap__naam">Contact opnemen</div>
+      <p class="stap__tekst">Bel, mail of vul het formulier in. Ik reageer snel en plan een afspraak op een moment dat u uitkomt.</p>
+    </div>
+    <div class="stap">
+      <div class="stap__nr">2</div>
+      <div class="stap__naam">Vrijblijvende offerte</div>
+      <p class="stap__tekst">Ik kom langs, bekijk de situatie en maak een heldere offerte. Geen verrassingen achteraf.</p>
+    </div>
+    <div class="stap">
+      <div class="stap__nr">3</div>
+      <div class="stap__naam">Vakkundig uitvoeren</div>
+      <p class="stap__tekst">Ik ga aan de slag — secuur, netjes en altijd met oog voor uw specifieke situatie en wensen.</p>
+    </div>
+    <div class="stap">
+      <div class="stap__nr">4</div>
+      <div class="stap__naam">Nette oplevering</div>
+      <p class="stap__tekst">Schone werkplek, mooi eindresultaat. Klaar voor de volgende stap in uw verbouwing of decoratie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews__header">
+    <span class="sectie-chip">Ervaringen</span>
+    <h2 class="sectie-kop">Wat zeggen <em>klanten</em>?</h2>
+  </div>
+  <div class="reviews__grid">
+
+    <div class="review">
+      <div class="review__sterren">★★★★★</div>
+      <p class="review__tekst">"Richard is een hele fijne opdrachtnemer. Hij handelt adequaat, werkt zeer secuur, denkt in oplossingen en is vriendelijk en attent. Vermaesen stucadoors zal ik altijd aanraden!"</p>
+      <div class="review__auteur">
+        <div class="review__avatar">R</div>
+        <div>
+          <div class="review__naam">R. van D.</div>
+          <div class="review__locatie">Weurt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="review__sterren">★★★★★</div>
+      <p class="review__tekst">"Goede en fijne stucadoor. Netjes op tijd en zeer net werk. Zeer tevreden — en het is ook nog een fijne vent. Flexibel en altijd beschikbaar als er een ruimte klaar was."</p>
+      <div class="review__auteur">
+        <div class="review__avatar">R</div>
+        <div>
+          <div class="review__naam">R. van T.</div>
+          <div class="review__locatie">Weurt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="review__sterren">★★★★★</div>
+      <p class="review__tekst">"Richard is een heel vriendelijke persoon die precies en nauwkeurig werkt. Leuke humor, top vakmanschap en zeker aan te bevelen. Wij zijn erg blij met zijn werk!"</p>
+      <div class="review__auteur">
+        <div class="review__avatar">K</div>
+        <div>
+          <div class="review__naam">K. van L.</div>
+          <div class="review__locatie">Weurt</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p style="text-align:center; margin-top:24px; font-size:12px; color:var(--tekst-licht); font-style:italic;">
+    [ Reviews gebaseerd op publieke beoordelingen · Actuele Google Reviews hier invoegen ]
+  </p>
+</section>
+
+<!-- GALERIJ -->
+<section class="galerij" id="galerij">
+  <div class="galerij__header">
+    <span class="sectie-chip">Galerij</span>
+    <h2 class="sectie-kop">Mijn <em>werk</em> in beeld</h2>
+  </div>
+  <div class="galerij__grid">
+    <div class="galerij__item"><p class="galerij__item-txt">[ Uitgelichte foto ]</p></div>
+    <div class="galerij__item"><p class="galerij__item-txt">[ Foto 2 ]</p></div>
+    <div class="galerij__item"><p class="galerij__item-txt">[ Foto 3 ]</p></div>
+    <div class="galerij__item"><p class="galerij__item-txt">[ Foto 4 ]</p></div>
+    <div class="galerij__item"><p class="galerij__item-txt">[ Foto 5 ]</p></div>
+    <div class="galerij__item"><p class="galerij__item-txt">[ Foto 6 ]</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact__inner">
+    <div>
+      <span class="sectie-chip">Contact</span>
+      <h2 class="sectie-kop">Neem contact<br><em>op met Richard</em></h2>
+      <p style="font-size:15px; color:var(--tekst-mid); margin-bottom:32px; line-height:1.75;">
+        Heeft u een vraag of wilt u een vrijblijvende offerte? Ik sta voor u klaar. Bel gerust, of vul het formulier in.
+      </p>
+
+      <div class="contact__info-blok">
+        <div class="contact__info-icon">📍</div>
+        <div>
+          <div class="contact__info-label">Adres</div>
+          <div class="contact__info-val">Rozenburg 4<br>6551 XB Weurt</div>
+        </div>
+      </div>
+
+      <div class="contact__info-blok">
+        <div class="contact__info-icon">📞</div>
+        <div>
+          <div class="contact__info-label">Telefoon</div>
+          <div class="contact__info-val"><a href="tel:0641899843">06-41899843</a></div>
+        </div>
+      </div>
+
+      <div class="contact__info-blok">
+        <div class="contact__info-icon">✉️</div>
+        <div>
+          <div class="contact__info-label">E-mail</div>
+          <div class="contact__info-val"><a href="mailto:info@vermaesenstucadoors.nl">info@vermaesenstucadoors.nl</a></div>
+        </div>
+      </div>
+
+      <div class="contact__tijden">
+        <div class="contact__tijden-titel">Bereikbaar</div>
+        <div class="contact__tijden-rij"><span>Ma t/m vr</span><span>08:00 – 18:00</span></div>
+        <div class="contact__tijden-rij"><span>Zaterdag</span><span>Op afspraak</span></div>
+        <div class="contact__tijden-rij"><span>Zondag</span><span>Gesloten</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:var(--font-display); font-size:22px; font-weight:600; color:var(--tekst); margin-bottom:24px;">
+        Offerte aanvragen
+      </h3>
+      <form class="form" onsubmit="return false;">
+        <div class="form__rij">
+          <div class="form__veld">
+            <label for="naam">Naam</label>
+            <input type="text" id="naam" placeholder="Uw naam">
+          </div>
+          <div class="form__veld">
+            <label for="tel">Telefoon</label>
+            <input type="tel" id="tel" placeholder="06 — — — —">
+          </div>
+        </div>
+        <div class="form__veld">
+          <label for="email">E-mailadres</label>
+          <input type="email" id="email" placeholder="uw@email.nl">
+        </div>
+        <div class="form__veld">
+          <label for="dienst">Gewenste dienst</label>
+          <select id="dienst">
+            <option value="">— Selecteer een dienst —</option>
+            <option>Nieuwbouw stucwerk</option>
+            <option>Renovatie &amp; herstel</option>
+            <option>Sierpleister</option>
+            <option>Sausklaar stucen</option>
+            <option>Behangklaar stucen</option>
+            <option>Spachtelputz / Spack</option>
+            <option>Anders / weet ik nog niet</option>
+          </select>
+        </div>
+        <div class="form__veld">
+          <label for="bericht">Omschrijving klus</label>
+          <textarea id="bericht" placeholder="Beschrijf kort uw klus (ruimte, situatie, afmetingen)…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-groen" style="width:100%; justify-content:center; padding:15px 28px; font-size:15px;">
+          Stuur aanvraag →
+        </button>
+        <p style="font-size:12px; color:var(--tekst-licht); text-align:center; margin-top:4px; font-weight:500;">
+          Vrijblijvend · Reactie binnen 24 uur
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__logo-naam">Vermaesen Stucadoors</div>
+      <div class="footer__logo-sub">Weurt · Nijmegen · Omgeving</div>
+      <p class="footer__omschrijving">Vakkundig stucwerk voor iedere situatie. Altijd persoonlijk contact met Richard.</p>
+    </div>
+    <div>
+      <div class="footer__kop">Diensten</div>
+      <ul class="footer__links">
+        <li><a href="#diensten">Nieuwbouw</a></li>
+        <li><a href="#diensten">Renovatie</a></li>
+        <li><a href="#diensten">Sierpleister</a></li>
+        <li><a href="#diensten">Sausklaar</a></li>
+        <li><a href="#diensten">Spachtelputz</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__kop">Informatie</div>
+      <ul class="footer__links">
+        <li><a href="#over">Over Richard</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Offerte aanvragen</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__cr">© 2025 Vermaesen Stucadoors — Weurt</span>
+    <span class="footer__kvk">KvK: 77411439 · info@vermaesenstucadoors.nl</span>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => menu.classList.toggle('open'));
+  function sluit() { menu.classList.remove('open'); }
+</script>
+
+</body>
+</html>
